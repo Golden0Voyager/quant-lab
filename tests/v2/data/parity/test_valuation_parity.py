@@ -28,7 +28,9 @@ def _approx_equal(a: Any, b: Any) -> bool:
     return a == b
 
 
-def test_valuation_parity_happy() -> None:
+def test_valuation_parity_happy(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The fixture only covers the Xueqiu path; force it so CI never hits live fallback APIs.
+    monkeypatch.setenv("XUEQIU_TOKEN", "test-token")
     fixture = load_fixture("valuation_000001")
 
     with mock_akshare(fixture):
